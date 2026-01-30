@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sylvia — Professional Portfolio</title>
+  <meta name="description" content="Sylvia — I build accessible and delightful web experiences." />
+  <meta property="og:title" content="Sylvia — Professional Portfolio" />
+  <meta property="og:description" content="I build accessible and delightful web experiences focused on clarity and performance." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="#">Sylvia</a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Front-End Developer & Design Engineer</h1>
+          <p class="tagline">Clean code, minimal aesthetic. MSc (IT), PolyU.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="#work">View Work</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <h2>About</h2>
+            <p>I'm Sylvia, an MSc (IT) student at The Hong Kong Polytechnic University. I craft clean, accessible interfaces with a minimalist black-and-white philosophy. Every line of code and design choice matters.</p>
+            <div class="meta-row">
+              <span><strong>Location</strong><br/>Hong Kong</span>
+              <span><strong>Degree</strong><br/>MSc (IT), PolyU</span>
+            </div>
+          </div>
+          <aside class="skills-panel">
+            <div class="skill-block">
+              <h3>Core Skills</h3>
+              <ul>
+                <li>JavaScript • React • Vue</li>
+                <li>HTML • CSS • Responsive</li>
+                <li>Accessibility (a11y) • Design Systems</li>
+                <li>UI/UX • Product Thinking</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="container work">
+      <h2>Selected Work</h2>
+      <div class="grid">
+        <article class="card">
+          <img src="assets/project1.svg" alt="Project One thumbnail" class="card-img" />
+          <h3>Project One</h3>
+          <p>Short description of the project. Replace with your project details, links, and screenshots.</p>
+          <a class="link" href="#">Case Study →</a>
+        </article>
+
+        <article class="card">
+          <img src="assets/project2.svg" alt="Project Two thumbnail" class="card-img" />
+          <h3>Project Two</h3>
+          <p>Short description of the project. Replace with your project details, links, and screenshots.</p>
+          <a class="link" href="#">Case Study →</a>
+        </article>
+
+        <article class="card">
+          <img src="assets/project3.svg" alt="Project Three thumbnail" class="card-img" />
+          <h3>Project Three</h3>
+          <p>Short description of the project. Replace with your project details, links, and screenshots.</p>
+          <a class="link" href="#">Case Study →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h2>Contact</h2>
+      <p>If you'd like to get in touch, fill out the form or email me directly at <a href="mailto:sylvia@polyu.edu.hk">sylvia@polyu.edu.hk</a>.</p>
+
+      <form id="contact-form" class="contact-form" onsubmit="submitForm(event)">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <div class="form-row">
+          <button class="btn primary" type="submit">Send</button>
+          <button class="btn" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© Sylvia • MSc (IT), The Hong Kong Polytechnic University</div>
+      <div class="social">
+        <a href="#" aria-label="GitHub" title="GitHub">GitHub</a>
+        <a href="#" aria-label="LinkedIn" title="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Twitter" title="Twitter">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      themeToggle.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // Basic mailto fallback for the contact form (no server required)
+    function submitForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:hello@example.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
